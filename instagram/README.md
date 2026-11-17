@@ -24,7 +24,7 @@ do sol de sábado. Não publicar nesse período (nem à sexta à noite); o domin
 | Data | Formato | Conteúdo | Ficheiros |
 |---|---|---|---|
 | Sáb 14/11 ✅ | Carrossel | Acampamento de Inverno (publicado) | `carrosseis/01-acampamento-de-inverno/` |
-| Ter 17/11 20h | Carrossel + story | Nós | `carrosseis/02-nos/` |
+| Ter 17/11 20h ⏰ | Carrossel + story | Nós (carrossel programado para as 20h; story pela app) | `carrosseis/02-nos/` |
 | Qui 19/11 | Reel | Forge: timelapse de uma impressão (porta-chaves ou logótipo) | precisa de vídeo teu |
 | Dom 22/11 | Carrossel + story | Astronomia | `carrosseis/03-astronomia/` |
 | Ter 24/11 | Carrossel + story | Orientação | `carrosseis/04-orientacao/` |
@@ -47,7 +47,8 @@ Story do carrossel (só pela app, porque o sticker de link não existe no comput
 Outros stories fáceis: bastidores da impressora (10 s a imprimir já chegam) e destaques fixos no
 perfil: **Wiki**, **Forge**, **Encomendas**.
 
-Agendar: o Instagram só agenda stories pelo Meta Business Suite, com conta profissional ligada a
+Agendar: os posts (carrosséis) agendam-se no instagram.com, no último passo, em "Programar conteúdo".
+Os stories só se agendam pelo Meta Business Suite, com conta profissional ligada a
 uma página do Facebook. Por agora publica-se à mão.
 
 ## Crescer
