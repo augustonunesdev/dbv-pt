@@ -25,7 +25,7 @@ do sol de sábado. Não publicar nesse período (nem à sexta à noite); o domin
 |---|---|---|---|
 | Sáb 14/11 ✅ | Carrossel | Acampamento de Inverno (publicado) | `carrosseis/01-acampamento-de-inverno/` |
 | Ter 17/11 20h ⏰ | Carrossel + story | Nós (carrossel programado para as 20h; story pela app) | `carrosseis/02-nos/` |
-| Qui 19/11 | Reel | "3 nós que todo o Desbravador tem de saber" (narrado); o timelapse do Forge passa para quando houver vídeo | `reels/01-tres-nos/` |
+| Qui 19/11 20h ⏰ | Reel | "3 nós que todo o Desbravador tem de saber" (narrado); o timelapse do Forge passa para quando houver vídeo | `reels/01-tres-nos/` |
 | Dom 22/11 | Carrossel + story | Astronomia | `carrosseis/03-astronomia/` |
 | Ter 24/11 | Carrossel + story | Orientação | `carrosseis/04-orientacao/` |
 | Qui 26/11 | Reel | Forge: "da ideia à peça" (modelo no ecrã → impressão → peça na mão) | precisa de vídeo teu |
@@ -68,7 +68,7 @@ Para o lado da Wiki (especialidades, dicas). Os Reels do Forge continuam a preci
    Ideal: 25–40 s, gancho na primeira frase, pergunta no fim para puxar comentários.
 2. Com o Docker Desktop aberto: `python -I instagram/gerar_reel.py [pasta]`
    (precisa de `pip install edge-tts playwright` e do Google Chrome).
-3. Sai `reels/<pasta>/reel.mp4` (1080x1920, voz pt-PT `RaquelNeural` com legendas palavra a palavra),
+3. Sai `reels/<pasta>/reel.mp4` (1080x1920, voz `fr-FR-VivienneMultilingualNeural` (multilíngue, lê português; escolhida pelo autor) com legendas palavra a palavra),
    `capa.jpg`, `legenda.txt` e `roteiro.txt`. Publica-se/programa-se no instagram.com como um post.
 
 Música: se quiseres, junta um som do Instagram em volume baixo na app; o vídeo já tem a voz.

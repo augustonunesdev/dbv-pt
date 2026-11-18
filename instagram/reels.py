@@ -16,8 +16,8 @@ REELS = [
     {
         "pasta": "01-tres-nos",
         "slug": "nos",  # insígnia em _fonte/<slug>.png
-        "voz": "pt-PT-RaquelNeural",
-        "ritmo": "+6%",
+        "voz": "fr-FR-VivienneMultilingualNeural",  # multilíngue: lê o texto em português
+        "ritmo": "+8%",
         "segmentos": [
             ("Se só pudesses aprender três nós, tinham de ser estes.",
              ("capa", "Especialidade de Nós", "3 nós que todo o Desbravador tem de saber")),
