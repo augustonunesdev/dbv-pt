@@ -71,6 +71,9 @@ Para o lado da Wiki (especialidades, dicas). Os Reels do Forge continuam a preci
 3. Sai `reels/<pasta>/reel.mp4` (1080x1920, voz `fr-FR-VivienneMultilingualNeural` (multilíngue, lê português; escolhida pelo autor) com legendas palavra a palavra),
    `capa.jpg`, `legenda.txt` e `roteiro.txt`. Publica-se/programa-se no instagram.com como um post.
 
+Ao programar: corte **9:16** (o Instagram abre em 1:1), capa = `capa.jpg` ("Selecionar do computador")
+e ligar **"Adicionar rótulo de IA"** (a voz é sintética e realista; a Meta pede o rótulo).
+
 Música: se quiseres, junta um som do Instagram em volume baixo na app; o vídeo já tem a voz.
 
 ## Gerar mais carrosséis

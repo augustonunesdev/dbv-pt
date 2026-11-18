@@ -276,7 +276,10 @@ def gerar(reel):
             pg.screenshot(path=str(tmp / "f" / f"{f:05d}.jpg"), type="jpeg", quality=93)
             if f % 150 == 0:
                 print(f"  frame {f}/{n}")
-        pg.evaluate(f"render({dur * .1})")
+        # capa: cena de abertura completa, sem legenda nem barra de progresso
+        pg.evaluate(f"render({segs[1]['a'] - .3 if len(segs) > 1 else 2})")
+        pg.evaluate("document.getElementById('cap').innerHTML='';"
+                    "document.querySelector('.bar').style.width='0'")
         pg.screenshot(path=str(out / "capa.jpg"), type="jpeg", quality=92)
         nav.close()
 
