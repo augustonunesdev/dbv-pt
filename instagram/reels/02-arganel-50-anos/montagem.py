@@ -3,10 +3,10 @@
 Uso (Docker Desktop aberto):  python -I instagram/reels/02-arganel-50-anos/montagem.py
 Os vídeos originais ficam em "video source/arganel 50 anos juventude IASD canelas" (fora do git).
 Os vídeos do Pixel vêm em HDR (HLG, 10 bits): são convertidos para SDR bt709, senão ficam lavados.
-O áudio original é só ruído; o Reel sai com uma faixa silenciosa para se pôr música na app.
+O áudio original é só ruído; a música e os efeitos são sintetizados em musica.py (originais, sem direitos).
 """
-import html
 import subprocess
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -16,11 +16,14 @@ REPO = AQUI.parents[2]
 FONTE = REPO / "video source" / "arganel 50 anos juventude IASD canelas"
 A = "PXL_20260906_002355483.mp4"   # peça pronta, câmara a rodar (12 s)
 B = "PXL_20260908_131921037.mp4"   # a tirar os suportes (1 min 45 s)
+sys.path.insert(0, str(AQUI))
+import musica  # noqa: E402
+
 ASSETS = REPO / "site" / "assets"
 IMG = "linuxserver/ffmpeg:latest"
-FIM_PARADO = 1.6  # o último plano fica parado este tempo, com o cartão final
+FIM_PARADO = 1.65  # o último plano fica parado este tempo, com o cartão final
 
-# (vídeo, início, fim, velocidade)
+# (vídeo, início, fim, velocidade). Cada corte começa num tempo da música (120 BPM = 0,5 s).
 CORTES = [
     (A, 7.8, 9.8, 1.0),      # gancho: a frente da peça pronta
     (B, 0.0, 3.0, 2.0),      # acabada de sair da impressora, com suportes
@@ -29,7 +32,7 @@ CORTES = [
     (B, 64.0, 70.0, 3.0),
     (B, 95.5, 98.0, 1.0),    # peça limpa na mão
     (B, 100.5, 104.5, 1.0),  # as duas faces lado a lado
-    (A, 2.8, 5.2, 1.0),      # volta à peça: a argola por trás
+    (A, 2.8, 5.3, 1.0),      # volta à peça: a argola por trás
     (A, 9.4, 11.75, 1.0),    # plano final
 ]
 
@@ -118,11 +121,12 @@ def main():
         fade_out = f",fade=out:st={b - 0.2:.3f}:d=0.2:alpha=1" if b < total - 0.01 else ""
         filtros.append(f"[{n + k}:v]format=rgba,fade=in:st={a:.3f}:d=0.25:alpha=1{fade_out}[o{k}]")
         filtros.append(f"[v{k}][o{k}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{k + 1}]")
-    args += ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
+    musica.gerar(tmp / "musica.wav", inicio, [a for _, a, _ in camadas], total)
+    args += ["-i", "/w/musica.wav"]
     args += ["-filter_complex", ";".join(filtros), "-map", f"[v{len(camadas)}]", "-map", f"{n + len(camadas)}:a",
              "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "/o/reel.mp4"]
+             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "/o/reel.mp4"]
     cmd = ["docker", "run", "--rm", "-v", f"{FONTE}:/f:ro", "-v", f"{tmp}:/w", "-v", f"{AQUI}:/o", IMG] + args
     subprocess.run(cmd, check=True)
     print(f"{total:.1f} s -> {AQUI / 'reel.mp4'}")
