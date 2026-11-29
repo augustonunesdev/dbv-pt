@@ -9,11 +9,15 @@ local, publicação) e o `instagram/README.md` (bio, calendário, stories, cresc
 projeto vive no seu próprio repositório. Este repo é só a página central (`site/`, HTML estático sem
 build, CSS dentro do `index.html`) e o material do Instagram @dbv.forge (`instagram/`).
 
-- **Projetos no ar:** DBV Wiki (`https://wiki.dbv.pt`, repo `dbv-wiki` em `D:\projects\dbv-wiki`) e
-  DBV Forge (impressão 3D, só na região do autor, encomendas por WhatsApp, ainda sem site).
-- **Ideias, ainda sem código:** Missões DBV (estilo Habitica para Desbravadores), Registo Virtual de
-  classes/especialidades (a intenção é que venha a ser o registo oficial em Portugal), jogos.
-- Projeto novo = repositório novo, ligado a partir de um cartão na página central.
+- **Projetos no ar:** DBV Wiki (`https://wiki.dbv.pt`, repo `dbv-wiki` em `D:\projects\dbv-wiki`),
+  Desbrava (`https://desbrava.dbv.pt`, estilo Habitica, antes "Missões DBV", repo `dbv-ranking` em
+  `D:\projects\dbv-ranking`) e DBV Forge (impressão 3D, só na região do autor, encomendas por WhatsApp,
+  ainda sem site; vai ser uma loja).
+- **Ideias, ainda sem código:** Registo Virtual de classes/especialidades (a intenção é que venha a ser o
+  registo oficial em Portugal), jogos.
+- A página é um carrossel: um slide por projeto, com o aspeto desse projeto, e a página toda muda de tema
+  com o slide ativo (ver o `README.md`). Projeto novo = repositório novo + um slide novo aqui.
+- O Desbrava é para menores: rankings e perfis nunca aparecem na página central.
 
 ## Idiomas
 

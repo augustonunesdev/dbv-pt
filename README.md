@@ -6,8 +6,9 @@ próprio repositório:
 | Projeto | Onde | Repositório |
 |---|---|---|
 | DBV Wiki | https://wiki.dbv.pt | `dbv-wiki` |
-| DBV Forge (impressão 3D) | encomendas por WhatsApp | (ainda sem site próprio) |
-| Missões DBV, Registo Virtual, Jogos | a caminho | — |
+| Desbrava (missões em modo jogo, antes "Missões DBV") | https://desbrava.dbv.pt | `dbv-ranking` |
+| DBV Forge (impressão 3D, loja no futuro) | encomendas por WhatsApp | (ainda sem site próprio) |
+| Registo Virtual, Jogos | a caminho | — |
 
 ## Estrutura
 
@@ -15,8 +16,22 @@ próprio repositório:
 site/              tudo o que é publicado, tal e qual (HTML estático, sem build)
   index.html
   robots.txt
-  assets/          logótipos do DBV Forge (SVG recortados ao conteúdo)
+  assets/          logótipos (SVG recortados ao conteúdo); desbrava/ tem capturas do Desbrava
 ```
+
+A página é um carrossel com um slide por projeto (Wiki, Desbrava, Forge). Cada slide imita o aspeto do
+próprio projeto e, quando fica ativo, a página inteira muda de tema (variáveis CSS em `[data-tema]` no
+`<html>` e em cada slide). Os separadores no topo, as setas, os pontos e o deslizar no telemóvel mudam de
+slide; o endereço fica com `#wiki`, `#desbrava` ou `#forge`, e esses links abrem logo no slide certo.
+
+- Wiki: azul `#1F4E79`, vermelho `#9A2B2B`, fundo creme, Inter (o tema MUI do `dbv-wiki`).
+- Desbrava: azul-marinho do `dbv-ranking` (`frontend/src/theme/colors.ts`), amarelo `#FFA624`, títulos em
+  Press Start 2P, céu estrelado. As capturas em `assets/desbrava/` vêm de `frontend/public/landing` desse repo.
+- Forge: oficina escura com a brasa laranja da marca e linhas de camada da impressão 3D, títulos em Barlow
+  Condensed, montada como uma loja (peças com "Pedir" pelo WhatsApp) para crescer para loja a sério.
+
+Para acrescentar um projeto: um separador no topo, um `<article class="slide" data-tema="..." data-cor="...">`
+na `.pista`, um ponto em `.pontos` e um bloco de variáveis `[data-tema="..."]` no CSS.
 
 A secção "Mais vistas na Wiki esta semana" é preenchida no browser a partir de
 `https://wiki.dbv.pt/api/articles/top?period=week` (o CORS do wiki já aceita `https://dbv.pt`). Se a

@@ -1,198 +1,852 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-tema="wiki">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>DBV · Tudo para Desbravadores, num só lugar</title>
-  <meta name="description" content="A casa dos projetos DBV: a DBV Wiki com especialidades, classes e história dos Desbravadores em Portugal, e a DBV Forge, impressão 3D para clubes." />
+  <meta name="description" content="Os projetos DBV para Desbravadores em Portugal: a DBV Wiki com especialidades, classes e história, o Desbrava com missões, conquistas e rankings em modo jogo, e a DBV Forge, impressão 3D para clubes." />
   <link rel="canonical" href="https://dbv.pt/" />
   <meta property="og:site_name" content="DBV" />
   <meta property="og:locale" content="pt_PT" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="DBV · Tudo para Desbravadores, num só lugar" />
-  <meta property="og:description" content="DBV Wiki, DBV Forge (impressão 3D) e os próximos apps e jogos para Desbravadores." />
+  <meta property="og:description" content="DBV Wiki, Desbrava (missões e conquistas em modo jogo) e DBV Forge (impressão 3D) para Desbravadores em Portugal." />
   <meta property="og:url" content="https://dbv.pt/" />
-  <meta name="theme-color" content="#145660" />
+  <meta name="theme-color" content="#1F4E79" />
   <link rel="icon" href="/assets/logo-dbv-pt.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" />
   <style>
-    :root {
-      --bg: #fbf8f4;
-      --bg-soft: #f3eee7;
-      --card: #ffffff;
-      --card-hover: #ffffff;
-      --line: #e6ddd2;
-      --text: #12333a;
-      --muted: #5d6b6e;
-      --flame: #f46e2c;
-      --flame-soft: #c9551c;
-      --teal: #145660;
-      --radius: 18px;
+    /* ------------------------------------------------------------------
+       Temas: cada projeto tem o seu aspeto. O mesmo conjunto de variáveis
+       é aplicado à página inteira (data-tema no <html>, que muda com o
+       slide ativo) e a cada slide (para o vizinho já ter o seu aspeto
+       enquanto se desliza).
+       ------------------------------------------------------------------ */
+    [data-tema="wiki"] {
+      /* DBV Wiki: enciclopédia clara, azul #1F4E79 e vermelho #9A2B2B, Inter */
+      --bg: #F7F6F2;
+      --bg-alt: #EFEDE6;
+      --surface: #FFFFFF;
+      --line: #E1DDD3;
+      --text: #1D2731;
+      --muted: #5B6672;
+      --accent: #1F4E79;
+      --accent-ink: #FFFFFF;
+      --accent-2: #9A2B2B;
+      --bar: #1F4E79;
+      --bar-ink: #FFFFFF;
+      --radius: 10px;
+      --font: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-title: 'Inter', system-ui, sans-serif;
+      --shadow: 0 1px 3px rgba(29, 39, 49, .08), 0 6px 20px rgba(29, 39, 49, .06);
+      --pattern: none;
     }
+    [data-tema="desbrava"] {
+      /* Desbrava: o Habitica em azul-marinho, pixel art, amarelo de destaque */
+      --bg: #0F2240;
+      --bg-alt: #0A1830;
+      --surface: #15305A;
+      --line: #1B3F78;
+      --text: #FFFFFF;
+      --muted: #C9DCFA;
+      --accent: #FFA624;
+      --accent-ink: #0F2240;
+      --accent-2: #4A86E0;
+      --bar: #0F2240;
+      --bar-ink: #FFFFFF;
+      --radius: 0px;
+      --font: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-title: 'Press Start 2P', monospace;
+      --shadow: 0 6px 0 #0A1628;
+      --pattern:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 80px, rgba(255,255,255,.8), transparent),
+        radial-gradient(2px 2px at 160px 40px, rgba(255,255,255,.9), transparent),
+        radial-gradient(1px 1px at 230px 120px, rgba(255,255,255,.6), transparent),
+        radial-gradient(1.5px 1.5px at 290px 20px, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 50px 150px, rgba(255,255,255,.5), transparent),
+        radial-gradient(2px 2px at 130px 190px, rgba(255,255,255,.4), transparent),
+        radial-gradient(1px 1px at 270px 210px, rgba(255,255,255,.5), transparent);
+    }
+    [data-tema="forge"] {
+      /* DBV Forge: oficina escura, brasa laranja da marca, linhas de camada da impressão 3D */
+      --bg: #17120F;
+      --bg-alt: #110D0B;
+      --surface: #221A15;
+      --line: #3A2D24;
+      --text: #F6EEE6;
+      --muted: #BCAB9C;
+      --accent: #F46E2C;
+      --accent-ink: #FFFFFF;
+      --accent-2: #FFB45E;
+      --bar: #110D0B;
+      --bar-ink: #F6EEE6;
+      --radius: 6px;
+      --font: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --pattern: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 5px);
+    }
+
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      background:
-        radial-gradient(1200px 520px at 50% -220px, rgba(244, 110, 46, .16), transparent 70%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font: 16px/1.55 var(--font);
+      transition: background-color .5s ease, color .5s ease;
     }
     a { color: inherit; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
-
-    header { text-align: center; padding: 56px 0 28px; }
-    .mark { width: 150px; height: auto; margin: 0 auto 22px; display: block; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.02em; }
-    h1 span { color: var(--flame); }
-    h1 { color: var(--teal); }
-    .lead { color: var(--muted); font-size: 1.1rem; margin: 0 auto; max-width: 34em; }
-    .social { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--bg-soft); text-decoration: none; font-weight: 600; font-size: .95rem;
+    img { max-width: 100%; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
-    .pill:hover { border-color: var(--flame); }
-    .pill svg { width: 18px; height: 18px; }
 
-    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 44px 0 14px; font-weight: 700; }
+    /* ---------- Barra de topo ---------- */
+    .topo {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bar); color: var(--bar-ink);
+      padding-top: env(safe-area-inset-top);
+      transition: background-color .5s ease;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, .12);
+    }
+    .topo .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+    .marca { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; flex: none; }
+    .marca img { width: 30px; height: 30px; display: block; }
+    .marca span { font-family: 'Inter', system-ui, sans-serif; }
+    .separadores { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+    .separadores::-webkit-scrollbar { display: none; }
+    .separadores a {
+      flex: none; display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: .92rem; color: inherit; opacity: .78;
+      border: 1px solid transparent; transition: background-color .2s, opacity .2s, border-color .2s;
+    }
+    .separadores a img { width: 20px; height: 20px; }
+    .separadores a:hover { opacity: 1; background: rgba(255, 255, 255, .08); }
+    .separadores a[aria-selected="true"] { opacity: 1; background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .25); }
+    .topo .insta { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; opacity: .85; }
+    .topo .insta:hover { opacity: 1; background: rgba(255, 255, 255, .1); }
+    .topo .insta svg { width: 20px; height: 20px; }
+    @media (max-width: 560px) {
+      .marca span { display: none; }
+      .separadores a { padding: 7px 10px; font-size: .88rem; }
+      .separadores a img { display: none; }
+    }
 
-    .main-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    @media (min-width: 760px) { .main-grid { grid-template-columns: 1fr 1fr; } }
-    .card {
-      display: flex; flex-direction: column; gap: 12px;
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 24px; text-decoration: none; transition: background .15s, border-color .15s, transform .15s;
-    }
-    a.card:hover { border-color: var(--flame); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(20, 86, 96, .10); }
-    .card { box-shadow: 0 2px 10px rgba(20, 86, 96, .05); }
-    .card .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
-    .card.wiki .icon { background: rgba(20, 86, 96, .10); }
-    .card.forge .icon { background: rgba(244, 110, 46, .12); }
-    .card .icon img { width: 34px; height: 34px; }
-    .card h3 { margin: 0; font-size: 1.4rem; }
-    .card p { margin: 0; color: var(--muted); }
-    .card ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
-    .card ul li { margin: 2px 0; }
-    .cta {
-      margin-top: auto; align-self: flex-start;
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 18px; border-radius: 12px; font-weight: 700;
-    }
-    .card.wiki .cta { background: var(--teal); color: #fff; }
-    .card.forge .cta { background: var(--flame); color: #fff; }
-    .note { font-size: .9rem; color: var(--muted); }
+    /* ---------- Introdução ---------- */
+    .intro { padding: 26px 0 18px; text-align: center; }
+    .intro h1 { margin: 0; font-size: clamp(1.45rem, 4.4vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 800; }
+    .intro h1 em { font-style: normal; color: var(--accent); transition: color .5s; }
+    .intro p { margin: 8px auto 0; color: var(--muted); max-width: 40em; }
 
-    .soon-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
-    @media (min-width: 760px) { .soon-grid { grid-template-columns: repeat(3, 1fr); } }
-    .soon {
-      background: var(--bg-soft); border: 1px dashed var(--line); border-radius: var(--radius);
-      padding: 18px 20px;
+    /* ---------- Carrossel ---------- */
+    .carrossel { position: relative; }
+    .pista {
+      display: flex; overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none; overscroll-behavior-x: contain;
+      align-items: flex-start;
+      transition: height .35s ease;
     }
-    .soon .tag {
-      display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--flame-soft); background: rgba(244, 110, 46, .12); border-radius: 6px; padding: 3px 8px; margin-bottom: 8px;
+    .pista::-webkit-scrollbar { display: none; }
+    .slide {
+      flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always;
+      background: var(--bg); color: var(--text); font-family: var(--font);
     }
-    .soon h3 { margin: 0 0 4px; font-size: 1.1rem; }
-    .soon p { margin: 0; color: var(--muted); font-size: .95rem; }
-    .soon-foot { margin-top: 14px; color: var(--muted); font-size: .95rem; }
-    .soon-foot a { color: var(--flame-soft); font-weight: 700; }
+    .seta {
+      position: absolute; top: 160px; z-index: 5;
+      width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+      display: none; place-items: center;
+      background: var(--surface); color: var(--text); box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+      transition: background-color .5s, color .5s, opacity .2s;
+    }
+    .seta svg { width: 22px; height: 22px; }
+    .seta[disabled] { opacity: 0; pointer-events: none; }
+    .seta.ant { left: 12px; }
+    .seta.seg { right: 12px; }
+    @media (min-width: 1000px) { .seta { display: grid; } }
+    .pontos { display: flex; justify-content: center; gap: 10px; padding: 16px 0 4px; }
+    .pontos button {
+      width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+      background: var(--muted); opacity: .4; transition: width .25s, opacity .25s, background-color .5s;
+    }
+    .pontos button[aria-current="true"] { width: 28px; opacity: 1; background: var(--accent); }
 
+    /* Peças comuns dentro dos slides */
+    .slide h2 { font-family: var(--font-title); margin: 0; }
+    .slide h3 { margin: 0; }
+    .kicker { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.08rem; margin: 12px 0 0; max-width: 36em; }
+    .botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .bloco { padding-top: 40px; padding-bottom: 40px; }
+    .bloco + .bloco { padding-top: 0; }
+    .titulo-bloco { font-size: 1.05rem; margin: 0 0 16px; font-weight: 700; }
+
+    /* =================== Slide: DBV Wiki =================== */
+    .wiki .barra-app {
+      background: #1F4E79; color: #fff;
+    }
+    .wiki .barra-app .wrap { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+    .wiki .barra-app img { height: 34px; width: auto; display: block; }
+    .wiki .barra-app strong { font-size: 1.2rem; font-weight: 700; }
+    .wiki .procura {
+      margin-left: auto; flex: 0 1 340px; display: flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, .14); border-radius: 8px; padding: 9px 12px; text-decoration: none;
+      color: rgba(255, 255, 255, .85); font-size: .95rem;
+    }
+    .wiki .procura:hover { background: rgba(255, 255, 255, .22); }
+    .wiki .procura svg { width: 18px; height: 18px; flex: none; }
+    @media (max-width: 560px) { .wiki .procura span { display: none; } .wiki .procura { flex: none; } }
+    .wiki .heroi { display: grid; gap: 32px; align-items: center; padding: 40px 0 12px; }
+    @media (min-width: 860px) { .wiki .heroi { grid-template-columns: 1.15fr 1fr; } }
+    .wiki h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.12; letter-spacing: -.02em; font-weight: 800; margin-top: 8px; }
+    .wiki h2 span { color: var(--accent-2); }
+    .btn-wiki {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px;
+      font-weight: 700; text-decoration: none; background: #1F4E79; color: #fff;
+    }
+    .btn-wiki:hover { background: #183E61; }
+    .btn-wiki.sec { background: transparent; color: #1F4E79; border: 1px solid #C8D3DE; }
+    .btn-wiki.sec:hover { background: #EAF0F6; }
+    .insignias { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .insignias figure {
+      margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 8px 10px; text-align: center; box-shadow: var(--shadow);
+    }
+    .insignias img { width: 64px; height: 64px; object-fit: contain; display: block; margin: 0 auto 6px; }
+    .insignias figcaption { font-size: .78rem; color: var(--muted); line-height: 1.25; }
+    @media (max-width: 420px) { .insignias img { width: 52px; height: 52px; } .insignias figcaption { font-size: .72rem; } }
+    .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .numeros div { border-left: 3px solid var(--accent-2); padding: 2px 0 2px 12px; }
+    .numeros strong { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--accent); }
+    .numeros span { color: var(--muted); font-size: .88rem; }
+    .cartoes { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .cartoes { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .cartoes { grid-template-columns: repeat(3, 1fr); } }
+    .wiki .cartao {
+      display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+    }
+    .wiki .cartao:hover { border-color: #1F4E79; transform: translateY(-2px); }
+    .wiki .cartao h3 { font-size: 1.08rem; color: #1F4E79; margin-bottom: 4px; }
+    .wiki .cartao p { margin: 0; color: var(--muted); font-size: .95rem; }
     .top { display: grid; gap: 10px; grid-template-columns: 1fr; }
     @media (min-width: 560px) { .top { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 860px) { .top { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 900px) { .top { grid-template-columns: repeat(3, 1fr); } }
     .top a {
       display: flex; align-items: center; gap: 12px; text-decoration: none;
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px;
     }
-    .top a:hover { border-color: var(--teal); }
+    .top a:hover { border-color: #1F4E79; }
     .top img { width: 44px; height: 44px; object-fit: contain; flex: none; }
     .top strong { display: block; line-height: 1.25; }
     .top small { color: var(--muted); }
 
-    footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 40px; color: var(--muted); font-size: .9rem; text-align: center; }
+    /* =================== Slide: Desbrava =================== */
+    .desbrava { font-family: 'Inter', system-ui, sans-serif; }
+    .desbrava .ceu {
+      position: relative; overflow: hidden;
+      background: linear-gradient(to bottom, #0F2240, #1B3F78 70%, #2456A4);
+    }
+    .desbrava .ceu::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: var(--pattern); background-size: 320px 240px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+      mask-image: linear-gradient(to bottom, #000 40%, transparent);
+      animation: piscar 4s ease-in-out infinite;
+    }
+    @keyframes piscar { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    .desbrava .ceu .wrap { position: relative; display: grid; gap: 36px; align-items: center; padding-top: 40px; padding-bottom: 48px; }
+    @media (min-width: 860px) { .desbrava .ceu .wrap { grid-template-columns: 1.2fr 1fr; } }
+    .desbrava .logo-app { display: flex; align-items: center; gap: 10px; font: 700 1.3rem/1 'Inter', sans-serif; letter-spacing: .02em; }
+    .desbrava .logo-app img { width: 36px; height: 36px; }
+    .desbrava .logo-app b { font-weight: 700; }
+    .desbrava .logo-app span { color: #A3C4F5; }
+    .desbrava h2 {
+      margin-top: 22px; font-size: clamp(1.25rem, 4.6vw, 2.2rem); line-height: 1.55; font-weight: 400;
+      text-shadow: 4px 4px 0 #0F2240;
+    }
+    .desbrava h2 span { display: block; color: #FFA624; }
+    .desbrava .lead { color: #C9DCFA; }
+    .btn-pixel {
+      display: inline-flex; align-items: center; text-decoration: none;
+      font: 400 12px/1.6 'Press Start 2P', monospace; padding: 12px 18px;
+      color: #0F2240; background: #FFA624; border: 3px solid #FFA624; box-shadow: 0 5px 0 #EE9109;
+      transition: transform 80ms, box-shadow 80ms, background-color .15s;
+    }
+    .btn-pixel:hover { background: #FFBE5D; }
+    .btn-pixel:active { transform: translateY(4px); box-shadow: 0 1px 0 #EE9109; }
+    .btn-pixel.fantasma { color: #fff; background: transparent; border-color: #A3C4F5; box-shadow: 0 5px 0 #0F2240; }
+    .btn-pixel.fantasma:hover { background: rgba(255, 255, 255, .08); }
+    .telemoveis { display: flex; justify-content: center; gap: 12px; }
+    .telemovel {
+      flex: 0 1 190px; min-width: 0; padding: 14px 6px 14px; background: #0A1628; border-radius: 24px;
+      border: 2px solid #1B3F78; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); position: relative;
+    }
+    .telemovel::before {
+      content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 40px; height: 4px; border-radius: 2px; background: #15305A;
+    }
+    .telemovel img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 779; object-fit: cover; object-position: top; border-radius: 14px; background: #F9F9F9; }
+    .telemovel:nth-child(2) { transform: translateY(-18px); }
+    .desbrava .legenda { margin-top: 14px; text-align: center; font: 400 9px/1.6 'Press Start 2P', monospace; color: #A3C4F5; }
+    .desbrava .faixa { background: #0F2240; }
+    .desbrava .faixa.escura { background: #0A1830; }
+    .desbrava .bloco { padding-top: 44px; padding-bottom: 44px; }
+    .desbrava .bloco + .bloco { padding-top: 44px; }
+    .desbrava .titulo-px { text-align: center; margin-bottom: 26px; }
+    .desbrava .titulo-px .kicker { color: #FFA624; }
+    .desbrava .titulo-px h3 { margin-top: 10px; font: 400 clamp(13px, 3.4vw, 18px)/1.6 'Press Start 2P', monospace; }
+    .desbrava .titulo-px p { margin: 12px auto 0; max-width: 36em; color: #C9DCFA; }
+    .pedras { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 8px; max-width: 760px; margin: 0 auto; }
+    @media (min-width: 860px) { .pedras { grid-template-columns: repeat(12, 1fr); } }
+    .pedras div { text-align: center; font-size: .72rem; color: #A3C4F5; }
+    .pedras svg { display: block; margin: 0 auto 4px; animation: brilhar 3s ease-in-out infinite; }
+    @keyframes brilhar {
+      0%, 100% { filter: drop-shadow(0 0 0 transparent); transform: translateY(0); }
+      50% { filter: drop-shadow(0 0 7px rgba(255, 255, 255, .7)); transform: translateY(-3px); }
+    }
+    .poderes { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .poderes { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .poderes { grid-template-columns: repeat(3, 1fr); } }
+    .poder { background: #15305A; border: 3px solid #1B3F78; box-shadow: 0 6px 0 #0A1628; padding: 18px; transition: transform .12s; }
+    .poder:hover { transform: translateY(-4px); }
+    .poder svg { width: 30px; height: 30px; display: block; }
+    .poder h4 { margin: 10px 0 0; font: 400 11px/1.6 'Press Start 2P', monospace; }
+    .poder p { margin: 8px 0 0; color: #C9DCFA; font-size: .95rem; }
+    .passos { display: grid; gap: 22px; grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; text-align: center; }
+    @media (min-width: 760px) { .passos { grid-template-columns: repeat(3, 1fr); } }
+    .passos b { display: block; font: 400 24px/1 'Press Start 2P', monospace; color: #FFA624; text-shadow: 3px 3px 0 #0F2240; }
+    .passos h4 { margin: 14px 0 4px; font-size: 1.05rem; }
+    .passos p { margin: 0; color: #C9DCFA; font-size: .95rem; }
+    .desbrava .centro { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    /* =================== Slide: DBV Forge =================== */
+    .forge { background-image: var(--pattern); }
+    .forge .aviso {
+      background: #F46E2C; color: #fff; text-align: center; font-weight: 600; font-size: .9rem; padding: 8px 16px;
+    }
+    .forge .aviso a { font-weight: 800; }
+    .forge .loja-topo { border-bottom: 1px solid var(--line); }
+    .forge .loja-topo .wrap { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+    .forge .loja-topo img { height: 38px; width: auto; display: block; }
+    .forge .loja-topo nav { margin-left: auto; display: flex; gap: 18px; font-size: .9rem; color: var(--muted); }
+    .forge .loja-topo nav a { text-decoration: none; }
+    .forge .loja-topo nav a:hover { color: var(--text); }
+    .forge .carrinho { display: inline-flex; align-items: center; gap: 6px; }
+    .forge .carrinho svg { width: 18px; height: 18px; }
+    @media (max-width: 600px) { .forge .loja-topo nav a:not(.carrinho) { display: none; } }
+    .forge .heroi { display: grid; gap: 32px; align-items: center; padding: 44px 0 20px; }
+    @media (min-width: 860px) { .forge .heroi { grid-template-columns: 1.1fr 1fr; } }
+    .forge h2 {
+      font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: .95; font-weight: 800; text-transform: uppercase; letter-spacing: .01em;
+    }
+    .forge h2 span { color: #F46E2C; display: block; }
+    .forge .kicker { color: #FFB45E; }
+    .btn-forja {
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 6px; text-decoration: none;
+      font: 800 1.05rem/1 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+      background: #F46E2C; color: #fff; box-shadow: 0 0 0 0 rgba(244, 110, 46, .5); transition: box-shadow .2s, background-color .2s;
+    }
+    .btn-forja:hover { background: #FF7F3F; box-shadow: 0 0 24px 2px rgba(244, 110, 46, .45); }
+    .btn-forja.sec { background: transparent; color: var(--text); border: 1px solid #5A4636; }
+    .btn-forja.sec:hover { border-color: #F46E2C; box-shadow: none; }
+    .btn-forja svg { width: 18px; height: 18px; }
+    .forno {
+      position: relative; aspect-ratio: 1; max-width: 400px; width: 100%; margin: 0 auto;
+      border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 60%, rgba(244, 110, 46, .35), rgba(244, 110, 46, .06) 55%, transparent 70%);
+    }
+    @media (max-width: 859px) { .forno { max-width: 260px; } }
+    .forno img { width: 58%; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .5)); animation: brasa 3.2s ease-in-out infinite; }
+    @keyframes brasa { 0%, 100% { filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .5)) drop-shadow(0 0 0 rgba(244, 110, 46, 0)); } 50% { filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .5)) drop-shadow(0 0 18px rgba(244, 110, 46, .55)); } }
+    .selos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .selos span { font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
+    .forge .seccao-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .forge .seccao-titulo h3 { font: 800 1.7rem/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+    .forge .seccao-titulo small { color: var(--muted); }
+    .produtos { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    @media (min-width: 900px) { .produtos { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 380px) { .produtos { grid-template-columns: 1fr; } }
+    .produto {
+      display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; transition: border-color .15s, transform .15s;
+    }
+    .produto:hover { border-color: #F46E2C; transform: translateY(-3px); }
+    .produto .foto {
+      aspect-ratio: 4 / 3; display: grid; place-items: center; color: #F46E2C;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 180, 94, .06) 0 2px, transparent 2px 6px),
+        radial-gradient(circle at 50% 70%, rgba(244, 110, 46, .22), transparent 65%), #1A1410;
+    }
+    .produto .foto svg { width: 46%; height: auto; }
+    .produto .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .produto h4 { margin: 0; font: 800 1.2rem/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+    .produto p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+    .produto .preco { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .produto .preco span { font-size: .8rem; color: #FFB45E; font-weight: 600; }
+    .produto .preco a {
+      font: 800 .85rem/1 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; color: #fff; background: #F46E2C; padding: 8px 11px; border-radius: 4px;
+    }
+    .produto .preco a:hover { background: #FF7F3F; }
+    .etapas { display: grid; gap: 14px; grid-template-columns: 1fr; counter-reset: etapa; }
+    @media (min-width: 760px) { .etapas { grid-template-columns: repeat(3, 1fr); } }
+    .etapas div { position: relative; padding: 18px 18px 18px 64px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .etapas div::before {
+      counter-increment: etapa; content: counter(etapa, decimal-leading-zero);
+      position: absolute; left: 16px; top: 14px; font: 800 1.9rem/1 'Barlow Condensed', sans-serif; color: #F46E2C;
+    }
+    .etapas h4 { margin: 0 0 4px; font-size: 1rem; }
+    .etapas p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    /* ---------- Depois do carrossel ---------- */
+    .depois { transition: background-color .5s; }
+    .depois h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 44px 0 14px; font-weight: 700; }
+    .breve-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .breve-grid { grid-template-columns: 1fr 1fr; } }
+    .breve { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px 20px; transition: background-color .5s, border-color .5s; }
+    .breve .tag {
+      display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid currentColor; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px;
+    }
+    .breve h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .breve p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .breve-pe { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
+    .breve-pe a { color: var(--accent); font-weight: 700; }
+    footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; text-align: center; }
+    footer p { margin: 6px 0; }
     footer a { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <img class="mark" src="/assets/marca-dbv-pt.svg" alt="dbv.pt" width="150" height="159" />
-      <h1>Tudo para <span>Desbravadores</span>,<br />num só lugar.</h1>
-      <p class="lead">Conteúdo, ferramentas e peças feitas à mão para clubes de Desbravadores em Portugal.</p>
-      <div class="social">
-        <a class="pill" href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          @dbv.forge
-        </a>
-        <a class="pill" href="https://wa.me/351965215930" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-          WhatsApp
-        </a>
-      </div>
-    </header>
-
-    <h2>Projetos</h2>
-    <div class="main-grid">
-      <a class="card wiki" href="https://wiki.dbv.pt/">
-        <div class="icon" aria-hidden="true"><img src="/assets/logo-dbv-wiki.svg" alt="" /></div>
-        <h3>DBV Wiki</h3>
-        <p>A enciclopédia aberta dos Desbravadores em Portugal.</p>
-        <ul>
-          <li>Requisitos de mais de 500 especialidades, com guia prático</li>
-          <li>Classes progressivas de Rebentos, Tições e Exploradores</li>
-          <li>História, eventos e calendário</li>
-        </ul>
-        <span class="cta">Abrir a Wiki →</span>
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="/" aria-label="dbv.pt, início">
+        <img src="/assets/logo-dbv-pt-claro.svg" alt="" width="30" height="30" />
+        <span>dbv.pt</span>
       </a>
-
-      <a class="card forge" href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20saber%20mais%20sobre%20a%20impress%C3%A3o%203D." target="_blank" rel="noopener">
-        <div class="icon" aria-hidden="true"><img src="/assets/logo-dbv-forge.svg" alt="" /></div>
-        <h3>DBV Forge</h3>
-        <p>Impressão 3D feita para aventura.</p>
-        <ul>
-          <li>Porta-chaves e lembranças para o clube</li>
-          <li>Troféus e prémios para eventos e camporís</li>
-          <li>Peças úteis para acampamento e atividades</li>
-        </ul>
-        <p class="note">Por agora, só entregamos na nossa região. Pergunta no WhatsApp se chegamos até ti.</p>
-        <span class="cta">Pedir orçamento →</span>
+      <nav class="separadores" role="tablist" aria-label="Projetos">
+        <a href="#wiki" role="tab" aria-controls="wiki" aria-selected="true"><img src="/assets/logo-dbv-wiki-claro.svg" alt="" />Wiki</a>
+        <a href="#desbrava" role="tab" aria-controls="desbrava" aria-selected="false"><img src="/assets/logo-desbrava.svg" alt="" />Desbrava</a>
+        <a href="#forge" role="tab" aria-controls="forge" aria-selected="false"><img src="/assets/logo-dbv-forge-claro.svg" alt="" />Forge</a>
+      </nav>
+      <a class="insta" href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener" aria-label="Instagram @dbv.forge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
       </a>
     </div>
+  </header>
 
-    <h2>A caminho</h2>
-    <div class="soon-grid">
-      <div class="soon">
-        <span class="tag">Em ideia</span>
-        <h3>Missões DBV</h3>
-        <p>Uma app que transforma hábitos, requisitos e desafios do clube num jogo com níveis e recompensas.</p>
+  <main>
+    <div class="intro wrap">
+      <h1>Tudo para <em>Desbravadores</em>, num só lugar.</h1>
+      <p>Conteúdo, ferramentas e peças feitas à mão para clubes de Desbravadores em Portugal. Desliza para conhecer cada projeto.</p>
+    </div>
+
+    <div class="carrossel" aria-roledescription="carrossel" aria-label="Projetos DBV">
+      <button class="seta ant" type="button" aria-label="Projeto anterior" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="seta seg" type="button" aria-label="Projeto seguinte">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="pista" tabindex="0">
+
+        <!-- =================== DBV Wiki =================== -->
+        <article class="slide wiki" id="wiki" data-tema="wiki" data-cor="#1F4E79" role="tabpanel" aria-roledescription="slide" aria-label="DBV Wiki">
+          <div class="barra-app">
+            <div class="wrap">
+              <img src="/assets/logo-dbv-wiki-claro.svg" alt="" width="34" height="34" />
+              <strong>DBV Wiki</strong>
+              <a class="procura" href="https://wiki.dbv.pt/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <span>Procurar especialidades, classes…</span>
+              </a>
+            </div>
+          </div>
+          <div class="wrap">
+            <div class="heroi">
+              <div>
+                <span class="kicker">Enciclopédia aberta</span>
+                <h2>Tudo o que se aprende no clube, <span>escrito num só sítio.</span></h2>
+                <p class="lead">Requisitos de cada especialidade com guia prático, as classes progressivas dos cinco clubes, mestrados, história e o calendário dos Desbravadores em Portugal.</p>
+                <div class="botoes">
+                  <a class="btn-wiki" href="https://wiki.dbv.pt/">Abrir a Wiki →</a>
+                  <a class="btn-wiki sec" href="https://wiki.dbv.pt/calendario">Ver o calendário</a>
+                </div>
+                <div class="numeros">
+                  <div><strong>500+</strong><span>especialidades</span></div>
+                  <div><strong>5</strong><span>clubes, dos Rebentos aos Embaixadores</span></div>
+                  <div><strong>6</strong><span>regiões no calendário</span></div>
+                </div>
+              </div>
+              <div class="insignias" aria-label="Algumas insígnias de especialidades">
+                <figure><img src="https://wiki.dbv.pt/badges/nos.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Nós</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/arte-de-acampar.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Arte de Acampar</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/astronomia.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Astronomia</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/orientacao.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Orientação</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/primeiros-socorros-nivel-basico.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Primeiros Socorros</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/ordem-unida.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Ordem Unida</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/fogueiras-e-cozinha-de-acampamento.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Fogueiras</figcaption></figure>
+                <figure><img src="https://wiki.dbv.pt/badges/natacao.png" alt="" loading="lazy" width="64" height="64" /><figcaption>Natação</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="wrap bloco">
+            <h3 class="titulo-bloco">O que vais encontrar</h3>
+            <div class="cartoes">
+              <a class="cartao" href="https://wiki.dbv.pt/"><h3>Especialidades</h3><p>Os requisitos de mais de 500 especialidades, com um guia prático para os cumprir.</p></a>
+              <a class="cartao" href="https://wiki.dbv.pt/"><h3>Classes progressivas</h3><p>De Rebentos e Tições a Exploradores, Companheiros e Embaixadores.</p></a>
+              <a class="cartao" href="https://wiki.dbv.pt/"><h3>Mestrados</h3><p>Que especialidades faltam para cada mestrado, clube a clube.</p></a>
+              <a class="cartao" href="https://wiki.dbv.pt/historia"><h3>História</h3><p>As origens, os grandes eventos e as personalidades do movimento.</p></a>
+              <a class="cartao" href="https://wiki.dbv.pt/calendario"><h3>Calendário</h3><p>Os eventos de cada região, do Norte à Madeira e aos Açores.</p></a>
+              <a class="cartao" href="https://wiki.dbv.pt/nucleos"><h3>Núcleos e organização</h3><p>Encontra o teu núcleo e percebe como se organizam os Desbravadores.</p></a>
+            </div>
+          </div>
+
+          <section class="wrap bloco" id="top-section" hidden>
+            <h3 class="titulo-bloco">Mais vistas na Wiki esta semana</h3>
+            <div class="top" id="top"></div>
+          </section>
+        </article>
+
+        <!-- =================== Desbrava =================== -->
+        <article class="slide desbrava" id="desbrava" data-tema="desbrava" data-cor="#0F2240" role="tabpanel" aria-roledescription="slide" aria-label="Desbrava">
+          <div class="ceu">
+            <div class="wrap">
+              <div>
+                <div class="logo-app"><img src="/assets/logo-desbrava.svg" alt="" width="36" height="36" /><b>Desbra<span>va</span></b></div>
+                <h2>Sobe de nível.<span>Desbrava.</span></h2>
+                <p class="lead">A vida de desbravador em modo jogo: missões, especialidades, conquistas e uma carreira de doze pedras preciosas. Para os clubes de Desbravadores em Portugal.</p>
+                <div class="botoes">
+                  <a class="btn-pixel" href="https://desbrava.dbv.pt/convite">Tenho um convite</a>
+                  <a class="btn-pixel fantasma" href="https://desbrava.dbv.pt/">Abrir o Desbrava</a>
+                </div>
+              </div>
+              <div>
+                <div class="telemoveis">
+                  <div class="telemovel"><img src="/assets/desbrava/missoes.png" alt="Ecrã das missões do dia no Desbrava" loading="lazy" width="390" height="779" /></div>
+                  <div class="telemovel"><img src="/assets/desbrava/loja.png" alt="Ecrã da loja e da Armadura de Deus no Desbrava" loading="lazy" width="390" height="779" /></div>
+                  <div class="telemovel"><img src="/assets/desbrava/historico.png" alt="Ecrã do histórico de XP no Desbrava" loading="lazy" width="390" height="779" /></div>
+                </div>
+                <p class="legenda">Feito para o telemóvel</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faixa">
+            <div class="wrap bloco">
+              <div class="titulo-px">
+                <span class="kicker">A tua carreira</span>
+                <h3>12 pedras, 60 níveis</h3>
+                <p>Os fundamentos da cidade de Apocalipse 21 são a tua escada: do jaspe à ametista, cada pedra com cinco graus.</p>
+              </div>
+              <div class="pedras" id="pedras"></div>
+            </div>
+          </div>
+
+          <div class="faixa escura">
+            <div class="wrap bloco">
+              <div class="titulo-px">
+                <span class="kicker">O que te espera</span>
+                <h3>Tudo o que fazes no clube conta</h3>
+              </div>
+              <div class="poderes">
+                <div class="poder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#34B5C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>
+                  <h4>Missões</h4>
+                  <p>Diárias como a leitura da Bíblia e a oração, e tarefas que a tua patrulha propõe e valida.</p>
+                </div>
+                <div class="poder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#20B780" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
+                  <h4>Especialidades</h4>
+                  <p>Todas as especialidades da DBV Wiki. Conclui, a gestão valida e a insígnia fica na tua coleção.</p>
+                </div>
+                <div class="poder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#FFA624" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>
+                  <h4>Conquistas e ranking</h4>
+                  <p>Conquistas automáticas, mestrados e um ranking por temporada entre desbravadores, patrulhas e clubes.</p>
+                </div>
+                <div class="poder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#FF944C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0M5 12v8h14v-8M10 20v-5h4v5"/></svg>
+                  <h4>Loja de talentos</h4>
+                  <p>Cada XP é um talento. Compra camisolas, fundos e a Armadura de Deus, do ferro às pedras preciosas.</p>
+                </div>
+                <div class="poder">
+                  <svg viewBox="0 0 24 24" fill="#FF6165" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+                  <h4>Vida</h4>
+                  <p>Uma semana inteira sem fazer nada custa vida. Não deixes a chama apagar!</p>
+                </div>
+                <div class="poder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#A3C4F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+                  <h4>Seguro para menores</h4>
+                  <p>Contas só por convite do clube, sem email. Rankings e perfis só se veem com sessão iniciada.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faixa">
+            <div class="wrap bloco">
+              <div class="titulo-px">
+                <span class="kicker">Como começar</span>
+                <h3>Três passos</h3>
+              </div>
+              <div class="passos">
+                <div><b>1</b><h4>O clube convida</h4><p>A gestão do teu clube ou da tua patrulha cria o teu convite.</p></div>
+                <div><b>2</b><h4>Escolhes o teu PIN</h4><p>Com o código do convite escolhes o nome de utilizador e um PIN de 6 algarismos.</p></div>
+                <div><b>3</b><h4>Começa a aventura</h4><p>Marca as diárias, conclui especialidades e vê o teu avatar crescer.</p></div>
+              </div>
+              <div class="centro">
+                <a class="btn-pixel" href="https://desbrava.dbv.pt/convite">Tenho um convite</a>
+                <a class="btn-pixel fantasma" href="https://desbrava.dbv.pt/entrar">Já tenho conta</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================== DBV Forge =================== -->
+        <article class="slide forge" id="forge" data-tema="forge" data-cor="#110D0B" role="tabpanel" aria-roledescription="slide" aria-label="DBV Forge">
+          <div class="aviso">A loja online está a caminho. Por agora, as encomendas são pelo <a href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20saber%20mais%20sobre%20a%20DBV%20Forge." target="_blank" rel="noopener">WhatsApp</a>.</div>
+          <div class="loja-topo">
+            <div class="wrap">
+              <img src="/assets/marca-dbv-forge-horizontal-claro.svg" alt="DBV Forge" height="38" />
+              <nav aria-label="DBV Forge">
+                <a href="#forge-pecas">Peças</a>
+                <a href="#forge-encomendar">Como encomendar</a>
+                <a class="carrinho" href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20fazer%20uma%20encomenda%20%C3%A0%20DBV%20Forge." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+                  Encomendar
+                </a>
+              </nav>
+            </div>
+          </div>
+          <div class="wrap">
+            <div class="heroi">
+              <div>
+                <span class="kicker">Oficina de impressão 3D</span>
+                <h2>Forjado<span>para a aventura.</span></h2>
+                <p class="lead">Porta-chaves, troféus e peças de acampamento impressas em 3D, camada a camada, com o nome e as cores do teu clube.</p>
+                <div class="botoes">
+                  <a class="btn-forja" href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20pedir%20um%20or%C3%A7amento%20%C3%A0%20DBV%20Forge." target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+                    Pedir orçamento
+                  </a>
+                  <a class="btn-forja sec" href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener">Ver no Instagram</a>
+                </div>
+                <div class="selos">
+                  <span>Feito à mão em Portugal</span>
+                  <span>Personalizado para o clube</span>
+                  <span>Entrega na nossa região</span>
+                </div>
+              </div>
+              <div class="forno" aria-hidden="true"><img src="/assets/logo-dbv-forge-claro.svg" alt="" /></div>
+            </div>
+          </div>
+
+          <div class="wrap bloco" id="forge-pecas">
+            <div class="seccao-titulo"><h3>Peças</h3><small>Preços sob orçamento</small></div>
+            <div class="produtos">
+              <div class="produto">
+                <div class="foto"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="10"/><path d="M25 25l6 6"/><path d="M31 31h20l6 6-6 6H31l-6-6z"/><circle cx="34" cy="37" r="2" fill="currentColor"/></svg></div>
+                <div class="info">
+                  <h4>Porta-chaves</h4>
+                  <p>Com o nome do clube, da patrulha ou do desbravador.</p>
+                  <div class="preco"><span>Sob orçamento</span><a href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20porta-chaves%20personalizados." target="_blank" rel="noopener">Pedir</a></div>
+                </div>
+              </div>
+              <div class="produto">
+                <div class="foto"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z"/><path d="M20 14h-8v4a8 8 0 0 0 8 8M44 14h8v4a8 8 0 0 1-8 8M32 36v10M22 56h20M25 46h14v10H25z"/></svg></div>
+                <div class="info">
+                  <h4>Troféus</h4>
+                  <p>Prémios para eventos, investiduras e camporís.</p>
+                  <div class="preco"><span>Sob orçamento</span><a href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20trof%C3%A9us%20para%20um%20evento." target="_blank" rel="noopener">Pedir</a></div>
+                </div>
+              </div>
+              <div class="produto">
+                <div class="foto"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 52 32 12l26 40z"/><path d="M32 12v40M24 52l8-14 8 14"/></svg></div>
+                <div class="info">
+                  <h4>Acampamento</h4>
+                  <p>Peças úteis para tendas, cordas e atividades ao ar livre.</p>
+                  <div class="preco"><span>Sob orçamento</span><a href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20pe%C3%A7as%20para%20acampamento." target="_blank" rel="noopener">Pedir</a></div>
+                </div>
+              </div>
+              <div class="produto">
+                <div class="foto"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l6 14 15 1-11 10 4 15-14-8-14 8 4-15L11 21l15-1z"/><path d="M26 58h12"/></svg></div>
+                <div class="info">
+                  <h4>Lembranças</h4>
+                  <p>Peças para oferecer no fim do ano ou num evento do clube.</p>
+                  <div class="preco"><span>Sob orçamento</span><a href="https://wa.me/351965215930?text=Ol%C3%A1!%20Vim%20do%20dbv.pt%20e%20quero%20lembran%C3%A7as%20para%20o%20clube." target="_blank" rel="noopener">Pedir</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wrap bloco" id="forge-encomendar">
+            <div class="seccao-titulo"><h3>Como encomendar</h3></div>
+            <div class="etapas">
+              <div><h4>Diz o que queres</h4><p>Manda uma mensagem no WhatsApp com a peça, a quantidade e o nome do clube.</p></div>
+              <div><h4>Recebes o orçamento</h4><p>Combinamos as cores, o desenho e o preço antes de imprimir.</p></div>
+              <div><h4>Levantas ou recebes</h4><p>Por agora só entregamos na nossa região. Pergunta se chegamos até ti.</p></div>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="soon">
-        <span class="tag">Em ideia</span>
-        <h3>Registo Virtual</h3>
-        <p>Um registo digital das classes progressivas e especialidades conquistadas por cada Desbravador.</p>
-      </div>
-      <div class="soon">
-        <span class="tag">Em ideia</span>
-        <h3>Jogos</h3>
-        <p>Jogos para aprender e praticar o que se aprende no clube, sozinho ou em patrulha.</p>
+
+      <div class="pontos wrap" aria-hidden="true">
+        <button type="button" data-ir="0" aria-current="true" tabindex="-1"></button>
+        <button type="button" data-ir="1" tabindex="-1"></button>
+        <button type="button" data-ir="2" tabindex="-1"></button>
       </div>
     </div>
-    <p class="soon-foot">Queres saber quando sai? <a href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener">Segue a @dbv.forge</a>.</p>
 
-    <section id="top-section" hidden>
-      <h2>Mais vistas na Wiki esta semana</h2>
-      <div class="top" id="top"></div>
-    </section>
+    <div class="depois">
+      <div class="wrap">
+        <h2>A caminho</h2>
+        <div class="breve-grid">
+          <div class="breve">
+            <span class="tag">Em ideia</span>
+            <h3>Registo Virtual</h3>
+            <p>Um registo digital das classes progressivas e especialidades conquistadas por cada Desbravador.</p>
+          </div>
+          <div class="breve">
+            <span class="tag">Em ideia</span>
+            <h3>Jogos</h3>
+            <p>Jogos para aprender e praticar o que se aprende no clube, sozinho ou em patrulha.</p>
+          </div>
+        </div>
+        <p class="breve-pe">Queres saber quando sai? <a href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener">Segue a @dbv.forge</a>.</p>
 
-    <footer>
-      <p>Projeto independente, feito por Desbravadores para Desbravadores. Não é um site oficial.</p>
-      <p><a href="mailto:dbvwiki@gmail.com">dbvwiki@gmail.com</a> · <a href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wiki.dbv.pt/">Wiki</a></p>
-    </footer>
-  </div>
+        <footer>
+          <p>Projeto independente, feito por Desbravadores para Desbravadores. Não é um site oficial.</p>
+          <p><a href="mailto:dbvwiki@gmail.com">dbvwiki@gmail.com</a> · <a href="https://www.instagram.com/dbv.forge/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wiki.dbv.pt/">Wiki</a> · <a href="https://desbrava.dbv.pt/">Desbrava</a></p>
+          <p>A arte do avatar do Desbrava é do Habitica (CC BY-NC-SA 3.0).</p>
+        </footer>
+      </div>
+    </div>
+  </main>
 
   <script>
+    /* ---------- Carrossel: o slide ativo dá o tema à página ---------- */
+    (function () {
+      var raiz = document.documentElement;
+      var pista = document.querySelector('.pista');
+      var slides = Array.prototype.slice.call(pista.querySelectorAll('.slide'));
+      var separadores = Array.prototype.slice.call(document.querySelectorAll('.separadores a'));
+      var pontos = Array.prototype.slice.call(document.querySelectorAll('.pontos button'));
+      var ant = document.querySelector('.seta.ant');
+      var seg = document.querySelector('.seta.seg');
+      var corTema = document.querySelector('meta[name="theme-color"]');
+      var ativo = -1;
+
+      function indiceDe(id) {
+        for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+        return -1;
+      }
+      function ajustarAltura() {
+        if (ativo >= 0) pista.style.height = slides[ativo].offsetHeight + 'px';
+      }
+      function ativar(i) {
+        if (i === ativo) return;
+        ativo = i;
+        var slide = slides[i];
+        raiz.setAttribute('data-tema', slide.getAttribute('data-tema'));
+        corTema.setAttribute('content', slide.getAttribute('data-cor'));
+        separadores.forEach(function (s, j) { s.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+        pontos.forEach(function (p, j) { if (j === i) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
+        slides.forEach(function (s, j) { if (j === i) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
+        ant.disabled = i === 0;
+        seg.disabled = i === slides.length - 1;
+        ajustarAltura();
+        if (history.replaceState) history.replaceState(null, '', i === 0 ? location.pathname : '#' + slide.id);
+      }
+      function irPara(i, suave) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        pista.scrollTo({ left: i * pista.clientWidth, behavior: suave === false ? 'instant' : 'smooth' });
+        ativar(i);
+        // Se a pessoa estava lá em baixo, volta ao início do carrossel
+        var topo = pista.getBoundingClientRect().top;
+        var barra = document.querySelector('.topo').offsetHeight;
+        if (topo < barra) window.scrollBy({ top: topo - barra - 8, behavior: suave === false ? 'instant' : 'smooth' });
+      }
+
+      var espera;
+      pista.addEventListener('scroll', function () {
+        clearTimeout(espera);
+        espera = setTimeout(function () { ativar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 60);
+      }, { passive: true });
+
+      separadores.forEach(function (s, i) {
+        s.addEventListener('click', function (e) { e.preventDefault(); irPara(i); });
+      });
+      pontos.forEach(function (p, i) { p.addEventListener('click', function () { irPara(i); }); });
+      ant.addEventListener('click', function () { irPara(ativo - 1); });
+      seg.addEventListener('click', function () { irPara(ativo + 1); });
+      pista.addEventListener('keydown', function (e) {
+        if (e.target !== pista) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); irPara(ativo + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(ativo - 1); }
+      });
+      // Links internos da Forge (Peças, Como encomendar) descem dentro do slide
+      document.querySelectorAll('.forge .loja-topo nav a[href^="#forge-"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var alvo = document.querySelector(a.getAttribute('href'));
+          var barra = document.querySelector('.topo').offsetHeight;
+          window.scrollTo({ top: window.scrollY + alvo.getBoundingClientRect().top - barra - 12, behavior: 'smooth' });
+        });
+      });
+
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(ajustarAltura);
+        slides.forEach(function (s) { ro.observe(s); });
+      }
+      window.addEventListener('resize', function () {
+        pista.scrollTo({ left: ativo * pista.clientWidth, behavior: 'instant' });
+        ajustarAltura();
+      });
+
+      var inicial = Math.max(0, indiceDe(location.hash.slice(1)));
+      pista.scrollTo({ left: inicial * pista.clientWidth, behavior: 'instant' });
+      ativar(inicial);
+      // O browser salta para a âncora (#desbrava) ao carregar; o carrossel já mostra o slide certo
+      if (inicial > 0) {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+        window.addEventListener("load", function () { window.scrollTo(0, 0); });
+      }
+    })();
+
+    /* ---------- As 12 pedras do Desbrava ---------- */
+    (function () {
+      var PEDRAS = [
+        ['Jaspe', '#B5483B', '#E07B6C'], ['Safira', '#2456D6', '#6E95F0'], ['Calcedónia', '#8FB3C9', '#CFE2EE'],
+        ['Esmeralda', '#1E9E5A', '#5ED696'], ['Sardónica', '#C8693A', '#F0A57A'], ['Sárdio', '#A3192B', '#DE4F60'],
+        ['Crisólito', '#A5B82C', '#D8E86A'], ['Berilo', '#3FB3BA', '#8BE3E8'], ['Topázio', '#E0A030', '#F7D27A'],
+        ['Crisópraso', '#4FBF74', '#9BEBB4'], ['Jacinto', '#E0623B', '#F79C7E'], ['Ametista', '#8E5BC9', '#C49BF0']
+      ];
+      var html = PEDRAS.map(function (p, i) {
+        return '<div><svg width="38" height="38" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true" style="animation-delay:' + (i * 0.25) + 's">' +
+          '<polygon points="2,9 22,9 12,22" fill="' + p[1] + '"/>' +
+          '<polygon points="12,9 22,9 12,22" fill="#000" opacity=".22"/>' +
+          '<polygon points="6,3 18,3 22,9 2,9" fill="' + p[2] + '"/>' +
+          '<polygon points="9,3 15,3 16,9 8,9" fill="#fff" opacity=".25"/>' +
+          '<polygon points="7,4 9,4 7,7 5,7" fill="#fff" opacity=".8"/>' +
+          '<polygon points="6,3 18,3 22,9 12,22 2,9" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/>' +
+          '</svg>' + p[0] + '</div>';
+      }).join('');
+      document.getElementById('pedras').innerHTML = html;
+    })();
+
+    /* ---------- Mais vistas na Wiki (só responde a pedidos de dbv.pt) ---------- */
     (function () {
       var WIKI = 'https://wiki.dbv.pt';
       var CLUBS = { REBENTOS: 'rebentos', TICOES: 'ticoes' };
