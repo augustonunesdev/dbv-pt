@@ -54,7 +54,7 @@ portas 80/443 da VPS. Esse Caddy monta a pasta `site/` deste repositório em `/s
 
 - VPS: este repositório está em `/home/ubuntu/dbv-pt`, ao lado de `/home/ubuntu/dbv-wiki`.
 - Publicar uma alteração: `cd /home/ubuntu/dbv-pt && git pull`. Não é preciso reconstruir nada.
-- Em `dbv.pt` só `/`, `/robots.txt`, `/sitemap.xml` e `/assets/*` vêm daqui; `/ads.txt` vem do wiki e todos os
+- Em `dbv.pt` só `/`, `/robots.txt` e `/assets/*` vêm daqui; `/ads.txt` vem do wiki e todos os
   outros caminhos redirecionam (301) para o mesmo caminho em `wiki.dbv.pt`, para não partir links
   antigos.
 
